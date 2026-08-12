@@ -1,12 +1,12 @@
 public class OrderService
 {
-    private const string VipCustomerType = "VIP";
-    private const decimal DiscountThreshold = 100m;
-    private const decimal VipHighSubtotalDiscountRate = 0.20m;
-    private const decimal VipLowSubtotalDiscountRate = 0.10m;
-    private const decimal StandardHighSubtotalDiscountRate = 0.05m;
-    private const decimal CouponDiscountRate = 0.10m;
-    private const int CurrencyDecimalPlaces = 2;
+    const string VipCustomerType = "VIP";
+    const decimal DiscountThreshold = 100m;
+    const decimal VipHighSubtotalDiscountRate = 0.20m;
+    const decimal VipLowSubtotalDiscountRate = 0.10m;
+    const decimal StandardHighSubtotalDiscountRate = 0.05m;
+    const decimal CouponDiscountRate = 0.10m;
+    const int CurrencyDecimalPlaces = 2;
 
     public decimal CalculateFinalAmount(
         decimal subtotal,
@@ -22,7 +22,7 @@ public class OrderService
         return RoundToCurrency(total);
     }
 
-    private static void ValidateSubtotal(decimal subtotal)
+    static void ValidateSubtotal(decimal subtotal)
     {
         if (subtotal < 0)
         {
@@ -30,7 +30,7 @@ public class OrderService
         }
     }
 
-    private static decimal ApplyBaseDiscount(decimal subtotal, string customerType)
+    static decimal ApplyBaseDiscount(decimal subtotal, string customerType)
     {
         if (IsVipCustomer(customerType))
         {
@@ -50,7 +50,7 @@ public class OrderService
         return subtotal;
     }
 
-    private static decimal ApplyCouponDiscountIfEligible(decimal total, string customerType, bool hasCoupon)
+    static decimal ApplyCouponDiscountIfEligible(decimal total, string customerType, bool hasCoupon)
     {
         if (hasCoupon && !IsVipCustomer(customerType))
         {
@@ -60,17 +60,17 @@ public class OrderService
         return total;
     }
 
-    private static bool IsVipCustomer(string customerType)
+    static bool IsVipCustomer(string customerType)
     {
         return customerType == VipCustomerType;
     }
 
-    private static decimal ApplyPercentageDiscount(decimal amount, decimal discountRate)
+    static decimal ApplyPercentageDiscount(decimal amount, decimal discountRate)
     {
         return amount - (amount * discountRate);
     }
 
-    private static decimal ClampToNonNegative(decimal amount)
+    static decimal ClampToNonNegative(decimal amount)
     {
         if (amount < 0)
         {
@@ -80,7 +80,7 @@ public class OrderService
         return amount;
     }
 
-    private static decimal RoundToCurrency(decimal amount)
+    static decimal RoundToCurrency(decimal amount)
     {
         return Math.Round(amount, CurrencyDecimalPlaces);
     }
